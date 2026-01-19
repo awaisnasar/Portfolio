@@ -21,7 +21,7 @@ export default function Header() {
       </h1>
 
         {/* Navbar Links (Desktop Only) */}
-        <ul className="hidden md:flex space-x-6 text-gray-700 font-medium">
+        <ul className="hidden md:flex space-x-6 text-gray-700 font-semibold">
           <li><a href="/" className="hover:text-[#7b6ea2] transition">Home</a></li>
           <li><a href="/profile" className="hover:text-[#7b6ea2] transition">Profile</a></li>
           <li><a href="/skills" className="hover:text-[#7b6ea2] transition">Skills</a></li>
