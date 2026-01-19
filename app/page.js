@@ -1,65 +1,61 @@
-import Image from "next/image";
+"use client";
+import MobileMenu from "./components/Sidebar";
+import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { PiHandWavingDuotone } from "react-icons/pi";
 
 export default function Home() {
+  const router = useRouter();
+  
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <>
+      <MobileMenu />
+      <main className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        
+        {/* BACKGROUND IMAGE */}
+      <div className="absolute inset-0 overflow-hidden -top-100">
+       <img
+        src="/img17.png"
+        alt="Background"
+        className="w-full h-full object-cover object-top filter blur-lg brightness-90"
+       />
+      </div>
+
+
+        {/* CONTENT */}
+        <motion.div
+         initial={{ opacity: 0, y: 5 }}
+         animate={{ opacity: 1, y: 0 }}
+         transition={{ duration: 0.18, ease: "easeOut" }}
+         className="relative z-10 text-center px-6 flex flex-col items-center justify-center"
+        >
+
+          {/* Heading */}
+          <h1 className="text-3xl md:text-5xl font-extrabold text-white drop-shadow-lg flex items-center gap-2">
+           Hello <PiHandWavingDuotone className="text-[#222121] animate-bounce" />
+
+          <br />
+         <span className="text-[#bf2727]">I’m Awais Nasar</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+
+          {/* Subtitle */}
+          <p className="mt-4 text-lg md:text-2xl text-gray-900 drop-shadow-md">
+            𝗪𝗲𝗹𝗰𝗼𝗺𝗲 𝘁𝗼 𝗺𝘆 𝗽𝗼𝗿𝘁𝗳𝗼𝗹𝗶𝗼! 𝗜'𝗺 𝗮 𝗪𝗲𝗯 𝗗𝗲𝘃𝗲𝗹𝗼𝗽𝗲𝗿 <br/> & 𝗔𝗜/𝗠𝗟 𝗘𝗻𝘁𝗵𝘂𝘀𝗶𝗮𝘀𝘁       
+            𝗜 𝗯𝘂𝗶𝗹𝗱 𝗺𝗼𝗱𝗲𝗿𝗻, 𝗶𝗻𝘁𝗲𝗿𝗮𝗰𝘁𝗶𝘃𝗲 𝘄𝗲𝗯 𝗮𝗽𝗽𝗹𝗶𝗰𝗮𝘁𝗶𝗼𝗻𝘀
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+          {/* BUTTON */}
+          <div className="mt-10">
+            <button
+              onClick={() => router.push("/about")}
+              className="cursor-pointer inline-block  px-8 py-4 bg-[#7F5AF0] hover:bg-[#6436cc] text-white font-semibold rounded-full shadow-lg transition transform hover:-translate-y-1"
+            >
+              Read More About Me
+            </button >
+          </div>
+        </motion.div>
       </main>
-    </div>
+    </>
   );
 }
